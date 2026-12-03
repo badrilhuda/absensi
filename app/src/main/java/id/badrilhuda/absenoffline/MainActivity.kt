@@ -9,7 +9,6 @@ import android.os.CountDownTimer
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.*
-import androidx.activity.ComponentActivity
 import com.google.zxing.integration.android.IntentIntegrator
 import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.BarcodeEncoder
@@ -141,7 +140,7 @@ class MainActivity : Activity() {
 
     private fun scanQr() {
         IntentIntegrator(this).setCaptureActivity(com.journeyapps.barcodescanner.CaptureActivity::class.java)
-            .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE).setPrompt("Arahkan kamera ke QR peserta")
+            .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE_TYPES).setPrompt("Arahkan kamera ke QR peserta")
             .setBeepEnabled(false).initiateScan()
     }
 
