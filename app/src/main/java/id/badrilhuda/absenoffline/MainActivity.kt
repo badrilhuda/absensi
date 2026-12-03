@@ -145,19 +145,6 @@ class MainActivity : Activity() {
             .setBeepEnabled(false).initiateScan()
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        val result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data)
-        if (result != null) {
-            val raw = result.contents
-            if (raw != null && raw.startsWith("ABSEN:")) {
-                val id = raw.removePrefix("ABSEN:").toLongOrNull()
-                if (id != null && db.personName(id) != null) mark(id) else toast("QR peserta tidak dikenal")
-            } else if (raw != null) toast("QR tidak valid. Gunakan QR dari tombol QR di daftar peserta.")
-            return
-        }
-        super.onActivityResult(requestCode, resultCode, data)
-    }
-
     private fun showQr(id: Long, name: String) {
         try {
             val bitmap: Bitmap = BarcodeEncoder().encodeBitmap("ABSEN:$id", BarcodeFormat.QR_CODE, 600, 600)
@@ -189,22 +176,6 @@ class MainActivity : Activity() {
             rows.joinToString("\n") { "${it.first}: ${it.second} kali hadir" }
         AlertDialog.Builder(this).setTitle("Rekap $month").setMessage(message)
             .setPositiveButton("Tutup", null).show()
-    }
-
-    private fun exportCsv() {
-        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE); type = "text/csv"
-            putExtra(Intent.EXTRA_TITLE, "rekap-presensi-${today()}.csv")
-        }
-        startActivityForResult(intent, 41)
-    }
-
-    private fun backupJson() {
-        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE); type = "application/json"
-            putExtra(Intent.EXTRA_TITLE, "backup-absen-${today()}.json")
-        }
-        startActivityForResult(intent, 42)
     }
 
     private fun restoreJson() {
